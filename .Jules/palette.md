@@ -1,0 +1,3 @@
+## 2026-07-17 - Adding aria-labels to icon-only buttons
+**Learning:** The UI heavily relies on icon-only buttons (copy buttons, back to top, sidebar toggles) and inputs without visible labels. Adding `aria-label` attributes significantly improves screen reader accessibility without affecting the visual layout. Careful escaping (like `.replace(/"/g, '&quot;')`) is crucial when dynamically generating these labels based on content to avoid breaking the HTML.
+**Action:** Always check icon-only interactive elements and search inputs for missing accessibility labels, especially those generated dynamically via JavaScript string concatenation.
