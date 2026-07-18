@@ -23,6 +23,7 @@
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:2px}
 html{scroll-behavior:smooth}
 body{
   font-family:var(--disp);
@@ -1663,12 +1664,12 @@ function buildTree() {
   SECS.forEach(function(s) {
     var cmds = '';
     s.cmds.forEach(function(c) {
-      cmds += '<div class="tcmd" id="tcmd-' + c.id + '" style="--sec-color:' + s.color + '" onclick="jumpCard(\'' + c.id + '\')">'
+      cmds += '<div class="tcmd" id="tcmd-' + c.id + '" style="--sec-color:' + s.color + '" role="button" tabindex="0" onclick="jumpCard(\'' + c.id + '\')" onkeydown="if(event.key === \'Enter\' || event.key === \' \') { event.preventDefault(); jumpCard(\'' + c.id + '\'); }">'
             + '<span class="tcmd-dot"></span>'
             + c.name + '</div>';
     });
     tHtml += '<div class="tree-sec" id="tsec-' + s.id + '">'
-           + '<div class="tsec-hdr" id="thdr-' + s.id + '" style="--sec-color:' + s.color + '" onclick="toggleSec(\'' + s.id + '\')">'
+           + '<div class="tsec-hdr" id="thdr-' + s.id + '" style="--sec-color:' + s.color + '" role="button" tabindex="0" aria-expanded="true" onclick="toggleSec(\'' + s.id + '\')" onkeydown="if(event.key === \'Enter\' || event.key === \' \') { event.preventDefault(); toggleSec(\'' + s.id + '\'); }">'
            + '<span class="tarrow open" id="tarr-' + s.id + '">&#9654;</span>'
            + '<span class="ticon">' + s.icon + '</span>'
            + '<span class="tlabel">' + s.title + '</span>'
@@ -1689,14 +1690,17 @@ function buildTree() {
 function toggleSec(id) {
   var ch = document.getElementById('tch-' + id);
   var arr = document.getElementById('tarr-' + id);
+  var hdr = document.getElementById('thdr-' + id);
   var isOpen = ch.style.maxHeight !== '0px' && ch.style.maxHeight !== '';
   ch.style.maxHeight = isOpen ? '0px' : '400px';
   if (isOpen) {
     ch.classList.add('shut');
     arr.classList.remove('open');
+    if (hdr) hdr.setAttribute('aria-expanded', 'false');
   } else {
     ch.classList.remove('shut');
     arr.classList.add('open');
+    if (hdr) hdr.setAttribute('aria-expanded', 'true');
   }
 }
 
