@@ -515,7 +515,7 @@ body{
         <div class="hstat"><div class="n" id="statExs">0</div><div class="l">examples</div></div>
       </div>
     </div>
-    <div class="no-res" id="noRes"><span class="big">&#10067;</span>no commands match your search.</div>
+    <div class="no-res" id="noRes"><span class="big">&#10067;</span>no commands match your search.<br><br><button class="badge" style="cursor:pointer" onclick="clearSearch()">Clear search</button></div>
   </main>
 </div>
 
@@ -2005,6 +2005,13 @@ setupReveal();
 countUp('statCmds', TOTAL_CMDS, 1400);
 countUp('statSecs', SECS.length, 1100);
 countUp('statExs', TOTAL_EX, 1700);
+
+function clearSearch() {
+  var i = document.getElementById('srchInput');
+  i.value = '';
+  i.dispatchEvent(new Event('input'));
+  i.focus();
+}
 </script>
 </body>
 </html>
