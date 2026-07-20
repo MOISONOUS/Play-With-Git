@@ -515,7 +515,11 @@ body{
         <div class="hstat"><div class="n" id="statExs">0</div><div class="l">examples</div></div>
       </div>
     </div>
-    <div class="no-res" id="noRes"><span class="big">&#10067;</span>no commands match your search.</div>
+    <div class="no-res" id="noRes">
+      <span class="big">&#10067;</span>
+      no commands match your search.
+      <button class="hbtn" style="width:auto;padding:0 16px;margin:14px auto 0;" onclick="clearSearch()">Clear search (Esc)</button>
+    </div>
   </main>
 </div>
 
@@ -1830,6 +1834,13 @@ function scrollTopMain() {
 // ============================================================
 //  SEARCH
 // ============================================================
+function clearSearch() {
+  var input = document.getElementById('srchInput');
+  input.value = '';
+  input.dispatchEvent(new Event('input'));
+  input.focus();
+}
+
 document.getElementById('srchInput').addEventListener('input', function() {
   var q = this.value.toLowerCase().trim();
   var any = false;
@@ -1863,7 +1874,14 @@ document.addEventListener('keydown', function(e) {
     e.preventDefault();
     document.getElementById('srchInput').focus();
   }
-  if (e.key === 'Escape') document.getElementById('srchInput').blur();
+  if (e.key === 'Escape') {
+    var input = document.getElementById('srchInput');
+    if (input.value) {
+      clearSearch();
+    } else {
+      input.blur();
+    }
+  }
 });
 
 // ============================================================
