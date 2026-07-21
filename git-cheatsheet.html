@@ -434,11 +434,11 @@ body{
   border:1px solid var(--bd2);cursor:pointer;
   background:rgba(26,22,38,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   color:var(--tx);display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);
-  transition:opacity .3s var(--ease),transform .3s var(--ease),box-shadow .3s,border-color .3s;
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
+  transition:opacity .3s var(--ease),visibility .3s var(--ease),transform .3s var(--ease),box-shadow .3s,border-color .3s;
   box-shadow:0 10px 30px rgba(0,0,0,.5)
 }
-#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 #toTop:hover{border-color:#ff784788;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px #ff784744}
 #toTop svg{width:16px;height:16px}
 
@@ -477,7 +477,7 @@ body{
 
 <header class="topbar">
   <div id="progress"></div>
-  <button class="hbtn" id="toggleBtn" title="Toggle sidebar" aria-label="Toggle sidebar" onclick="toggleSb()">
+  <button class="hbtn" id="toggleBtn" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sb" onclick="toggleSb()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
       <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
@@ -494,8 +494,8 @@ body{
     <div class="sb-srch">
       <div class="sb-srch-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input type="text" id="srchInput" aria-label="Search commands" placeholder="search commands..." autocomplete="off" spellcheck="false">
-        <span class="kbd">/</span>
+        <input type="text" id="srchInput" aria-label="Search commands" placeholder="search commands..." autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+        <span class="kbd" aria-hidden="true">/</span>
       </div>
     </div>
     <div class="sb-tree" id="sbTree"></div>
@@ -515,7 +515,7 @@ body{
         <div class="hstat"><div class="n" id="statExs">0</div><div class="l">examples</div></div>
       </div>
     </div>
-    <div class="no-res" id="noRes"><span class="big">&#10067;</span>no commands match your search.</div>
+    <div class="no-res" id="noRes" role="status" aria-live="polite"><span class="big">&#10067;</span>no commands match your search.</div>
   </main>
 </div>
 
@@ -1788,6 +1788,7 @@ var sbClosed = false;
 function toggleSb() {
   sbClosed = !sbClosed;
   document.getElementById('sb').classList.toggle('closed', sbClosed);
+  document.getElementById('toggleBtn').setAttribute('aria-expanded', !sbClosed);
 }
 
 // ============================================================

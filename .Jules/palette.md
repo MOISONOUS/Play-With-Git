@@ -1,7 +1,6 @@
-## 2026-07-17 - Adding aria-labels to icon-only buttons
-**Learning:** The UI heavily relies on icon-only buttons (copy buttons, back to top, sidebar toggles) and inputs without visible labels. Adding `aria-label` attributes significantly improves screen reader accessibility without affecting the visual layout. Careful escaping (like `.replace(/"/g, '&quot;')`) is crucial when dynamically generating these labels based on content to avoid breaking the HTML.
-**Action:** Always check icon-only interactive elements and search inputs for missing accessibility labels, especially those generated dynamically via JavaScript string concatenation.
-
-## $(date +%Y-%m-%d) - Adding keyboard navigation to custom DOM elements
-**Learning:** Custom interactive elements (like `div` elements used as sidebar items) lack native keyboard support. Making them accessible requires not only adding `tabindex="0"` and `role="button"`, but also explicitly handling key events (`Enter` and `Space`). When dealing with dynamic state (like accordion sections), `aria-expanded` attributes need to be carefully synchronized with the visual state. A global `:focus-visible` styling is essential to provide clear visual feedback to keyboard users without interfering with mouse interaction.
-**Action:** Always add keyboard event handlers (`onkeydown`) and `tabindex="0"` to custom interactive DOM elements. Provide a strong global `:focus-visible` style, and ensure ARIA states accurately reflect visual states.
+## 2024-05-24 - Animated Buttons Focus Traps
+**Learning:** Hiding an element with `opacity: 0` and `pointer-events: none` makes it invisible to pointer interactions but leaves it focusable by keyboard, creating confusing invisible stops for screen reader and keyboard users (like a hidden Back to Top button).
+**Action:** Use `visibility: hidden` (and toggle to `visibility: visible`) instead. Browsers can still animate properties alongside it and it fully removes the element from the keyboard tab order while hidden.
+## 2024-05-24 - Animated Buttons Focus Traps
+**Learning:** Hiding an element with `opacity: 0` and `pointer-events: none` makes it invisible to pointer interactions but leaves it focusable by keyboard, creating confusing invisible stops for screen reader and keyboard users (like a hidden Back to Top button).
+**Action:** Use `visibility: hidden` (and toggle to `visibility: visible`) instead. Browsers can still animate properties alongside it and it fully removes the element from the keyboard tab order while hidden.
