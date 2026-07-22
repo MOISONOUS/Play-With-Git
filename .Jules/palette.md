@@ -1,6 +1,3 @@
-## 2024-05-24 - Animated Buttons Focus Traps
-**Learning:** Hiding an element with `opacity: 0` and `pointer-events: none` makes it invisible to pointer interactions but leaves it focusable by keyboard, creating confusing invisible stops for screen reader and keyboard users (like a hidden Back to Top button).
-**Action:** Use `visibility: hidden` (and toggle to `visibility: visible`) instead. Browsers can still animate properties alongside it and it fully removes the element from the keyboard tab order while hidden.
-## 2024-05-24 - Animated Buttons Focus Traps
-**Learning:** Hiding an element with `opacity: 0` and `pointer-events: none` makes it invisible to pointer interactions but leaves it focusable by keyboard, creating confusing invisible stops for screen reader and keyboard users (like a hidden Back to Top button).
-**Action:** Use `visibility: hidden` (and toggle to `visibility: visible`) instead. Browsers can still animate properties alongside it and it fully removes the element from the keyboard tab order while hidden.
+## 2026-07-22 - Focus management on scroll navigation
+**Learning:** Using `scrollIntoView` for jump navigation in single-page applications strand the screen reader and keyboard focus at the previous element (like a sidebar navigation link) causing severe accessibility issues.
+**Action:** Always sync programmatic focus when jumping scroll position. Call `element.focus({ preventScroll: true })` on the target element and ensure the target element has `tabindex="-1"` so it can receive focus programmatically without disrupting natural tab order.

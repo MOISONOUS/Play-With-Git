@@ -31,6 +31,26 @@ body{
   line-height:1.6;overflow-x:hidden;
 }
 
+/* ====== SKIP LINK ====== */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--orange);
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 10000;
+  font-family: var(--disp);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus {
+  top: 0;
+  outline: none;
+}
+
 /* ====== ANIMATED BACKGROUND ====== */
 .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bg-fx::before{
@@ -466,6 +486,7 @@ body{
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to main content</a>
 
 <div class="bg-fx">
   <div class="orb orb-1"></div>
@@ -501,7 +522,7 @@ body{
     <div class="sb-tree" id="sbTree"></div>
     <div class="sb-rail" id="sbRail"></div>
   </nav>
-  <main class="main" id="main">
+  <main class="main" id="main" tabindex="-1">
     <div class="hero">
       <div class="hero-eyebrow"><span class="pulse-dot"></span>interactive reference</div>
       <h1>Master <span class="grad">Git</span>,<br>one command at a time.</h1>
@@ -1737,7 +1758,7 @@ function buildMain() {
                 + '</div>';
       });
 
-      cards += '<div class="card" id="card-' + cmd.id + '" style="--sec-color:' + s.color + ';--d:' + ((ci % 4) * 0.08) + 's" data-keys="' + he(cmd.name) + ' ' + he(cmd.desc) + ' ' + he(cmd.tag) + '">'
+      cards += '<div class="card" tabindex="-1" id="card-' + cmd.id + '" style="--sec-color:' + s.color + ';--d:' + ((ci % 4) * 0.08) + 's" data-keys="' + he(cmd.name) + ' ' + he(cmd.desc) + ' ' + he(cmd.tag) + '">'
              + '<div class="card-hdr">'
              + '<span class="card-prompt">$</span>'
              + '<span class="card-name">' + he(cmd.name) + '</span>'
@@ -1750,7 +1771,7 @@ function buildMain() {
              + '</div></div>';
     });
 
-    html += '<section class="section" id="sec-' + s.id + '" data-sid="' + s.id + '" style="--sec-color:' + s.color + '">'
+    html += '<section class="section" tabindex="-1" id="sec-' + s.id + '" data-sid="' + s.id + '" style="--sec-color:' + s.color + '">'
           + '<div class="sec-hdr">'
           + '<div class="sec-icon" style="color:' + s.color + '">' + s.icon + '</div>'
           + '<div style="flex:1">'
@@ -1798,6 +1819,7 @@ function jumpCard(id) {
   var el = document.getElementById('card-' + id);
   if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.focus({ preventScroll: true });
   var orig = el.style.boxShadow;
   el.style.boxShadow = '0 0 0 2px ' + (el.style.getPropertyValue('--sec-color') || '#ff7847') + '88, 0 0 40px ' + (el.style.getPropertyValue('--sec-color') || '#ff7847') + '33';
   setTimeout(function() { el.style.boxShadow = orig; }, 1500);
@@ -1805,7 +1827,10 @@ function jumpCard(id) {
 
 function jumpSection(id) {
   var el = document.getElementById('sec-' + id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
+  }
   setActiveSection(id);
 }
 
