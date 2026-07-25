@@ -576,7 +576,7 @@ function C(col, row, hash, fill, tip, ox, oy) {
   tip = tip || ''; ox = ox || 0; oy = oy || 0;
   var p = gxy(col, row, ox, oy);
   var stroke = (fill === '#2d333b') ? '#444c56' : fill;
-  var ta = tip ? ' data-tip="' + tip.replace(/"/g, '&quot;') + '"' : '';
+  var ta = tip ? ' data-tip="' + tip.replace(/"/g, '&quot;') + '" tabindex="0" role="img" aria-label="' + tip.replace(/"/g, '&quot;') + '"' : '';
   return '<g' + ta + '>'
     + '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + R + '" fill="' + fill
     + '" stroke="' + stroke + '" stroke-width="1.5"/>'
@@ -614,7 +614,7 @@ function L(col, row, text, color, tip, dy, dx, ox, oy) {
   var p = gxy(col, row, ox, oy);
   var lx = p.x + dx, ly = p.y + dy;
   var w = text.length * 6.2 + 14;
-  var ta = tip ? ' data-tip="' + tip.replace(/"/g, '&quot;') + '"' : '';
+  var ta = tip ? ' data-tip="' + tip.replace(/"/g, '&quot;') + '" tabindex="0" role="img" aria-label="' + tip.replace(/"/g, '&quot;') + '"' : '';
   return '<g' + ta + '>'
     + '<rect x="' + (lx - w / 2) + '" y="' + (ly - 9) + '" width="' + w + '" height="18"'
     + ' rx="9" fill="' + color + '"/>'
@@ -629,7 +629,7 @@ function HD(col, row, tip, dy, dx, ox, oy) {
   tip = tip || 'HEAD - current checkout position';
   var p = gxy(col, row, ox, oy);
   var lx = p.x + dx, ly = p.y + dy;
-  return '<g class="hd" data-tip="' + tip.replace(/"/g, '&quot;') + '">'
+  return '<g class="hd" data-tip="' + tip.replace(/"/g, '&quot;') + '" tabindex="0" role="img" aria-label="' + tip.replace(/"/g, '&quot;') + '">'
     + '<rect x="' + (lx - 24) + '" y="' + (ly - 9) + '" width="48" height="18"'
     + ' rx="4" fill="#ff7847"/>'
     + '<text x="' + lx + '" y="' + (ly + 4) + '" text-anchor="middle" fill="#fff"'
@@ -654,7 +654,7 @@ function T(x, y, text, color, size, weight) {
 // Filled box
 function B(x, y, w, h, color, label, tip) {
   tip = tip || '';
-  var ta = tip ? ' data-tip="' + tip.replace(/"/g, '&quot;') + '"' : '';
+  var ta = tip ? ' data-tip="' + tip.replace(/"/g, '&quot;') + '" tabindex="0" role="img" aria-label="' + tip.replace(/"/g, '&quot;') + '"' : '';
   return '<g' + ta + '>'
     + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h
     + '" rx="7" fill="' + color + '22" stroke="' + color + '55" stroke-width="1"/>'
@@ -2016,6 +2016,31 @@ document.addEventListener('mouseover', function(e) {
 });
 
 document.addEventListener('mouseout', function(e) {
+  var tgt = e.target.closest ? e.target.closest('[data-tip]') : null;
+  if (!tgt) return;
+  clearTimeout(tipTimer);
+  tipEl.classList.remove('show');
+});
+
+document.addEventListener('focusin', function(e) {
+  var tgt = e.target.closest ? e.target.closest('[data-tip]') : null;
+  if (!tgt) return;
+  clearTimeout(tipTimer);
+  var msg = tgt.getAttribute('data-tip');
+  var rect = tgt.getBoundingClientRect();
+
+  tipTimer = setTimeout(function() {
+    tipEl.textContent = msg;
+    // Visually position above the focused element
+    var left = Math.min(rect.left + rect.width / 2, window.innerWidth - tipEl.offsetWidth - 8);
+    var top = Math.max(rect.top - tipEl.offsetHeight - 8, 6);
+    tipEl.style.left = left + 'px';
+    tipEl.style.top = top + 'px';
+    tipEl.classList.add('show');
+  }, 180);
+});
+
+document.addEventListener('focusout', function(e) {
   var tgt = e.target.closest ? e.target.closest('[data-tip]') : null;
   if (!tgt) return;
   clearTimeout(tipTimer);
