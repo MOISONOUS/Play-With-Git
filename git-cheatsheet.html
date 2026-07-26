@@ -516,7 +516,10 @@ body{
       <div class="sb-srch-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" id="srchInput" aria-label="Search commands" placeholder="search commands..." autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
-        <span class="kbd" aria-hidden="true">/</span>
+        <span class="kbd" id="srchKbd" aria-hidden="true">/</span>
+        <button class="kbd" id="srchClear" aria-label="Clear search" style="display:none;cursor:pointer;background:transparent;line-height:1;margin:0;padding:2px 4px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:10px;height:10px;display:block;"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
     <div class="sb-tree" id="sbTree"></div>
@@ -1860,6 +1863,16 @@ document.getElementById('srchInput').addEventListener('input', function() {
   var q = this.value.toLowerCase().trim();
   var any = false;
 
+  var btnClear = document.getElementById('srchClear');
+  var kbd = document.getElementById('srchKbd');
+  if (this.value.length > 0) {
+    btnClear.style.display = 'block';
+    kbd.style.display = 'none';
+  } else {
+    btnClear.style.display = 'none';
+    kbd.style.display = 'inline-block';
+  }
+
   document.querySelectorAll('.section').forEach(function(sec) {
     var vis = false;
     sec.querySelectorAll('.card').forEach(function(card) {
@@ -1883,13 +1896,28 @@ document.getElementById('srchInput').addEventListener('input', function() {
   }
 });
 
+document.getElementById('srchClear').addEventListener('click', function() {
+  var input = document.getElementById('srchInput');
+  input.value = '';
+  input.dispatchEvent(new Event('input'));
+  input.focus();
+});
+
 // "/" focuses the search box
 document.addEventListener('keydown', function(e) {
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
     e.preventDefault();
     document.getElementById('srchInput').focus();
   }
-  if (e.key === 'Escape') document.getElementById('srchInput').blur();
+  if (e.key === 'Escape') {
+    var input = document.getElementById('srchInput');
+    if (document.activeElement === input && input.value !== '') {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+    } else {
+      input.blur();
+    }
+  }
 });
 
 // ============================================================
