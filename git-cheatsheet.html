@@ -539,7 +539,12 @@ body{
         <div class="hstat"><div class="n" id="statExs">0</div><div class="l">examples</div></div>
       </div>
     </div>
-    <div class="no-res" id="noRes" role="status" aria-live="polite"><span class="big">&#10067;</span>no commands match your search.</div>
+    <div class="no-res" id="noRes" role="status" aria-live="polite">
+      <span class="big">&#10067;</span>no commands match your search.<br><br>
+      <button class="badge" onclick="document.getElementById('srchClear').click()" style="cursor:pointer;">
+        Clear search <span class="kbd">Esc</span>
+      </button>
+    </div>
   </main>
 </div>
 
