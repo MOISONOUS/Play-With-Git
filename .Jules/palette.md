@@ -7,3 +7,6 @@
 ## 2024-06-25 - Search Input Clearing Mechanisms
 **Learning:** Search inputs in interactive applications benefit greatly from having both visual (a clear 'X' button) and keyboard (Escape key) clearing mechanisms. Users often perform multiple consecutive searches, and providing immediate ways to clear the input without selecting all text manually significantly streamlines the workflow and reduces friction.
 **Action:** Always implement a clear button and Escape-to-clear logic on primary search fields to improve interaction speed and keyboard accessibility.
+## 2026-07-28 - Tooltip Accessibility on Icon-Only Buttons
+**Learning:** Native `title` attributes on interactive elements (like icon-only buttons) are inaccessible to keyboard-only users because they only appear on mouse hover. Furthermore, native tooltips cannot provide dynamic interaction feedback (e.g., updating "Copy" to "Copied!" instantly upon activation) in a predictable or controlled way.
+**Action:** Replace native `title` tooltips with a custom `data-tip` tooltip engine across interactive elements, ensuring the engine supports both mouse hover and keyboard `focusin` events. Update tooltip text dynamically via JavaScript to provide immediate micro-interaction feedback.
