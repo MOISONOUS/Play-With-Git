@@ -498,7 +498,7 @@ body{
 
 <header class="topbar">
   <div id="progress"></div>
-  <button class="hbtn" id="toggleBtn" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sb" onclick="toggleSb()">
+  <button class="hbtn" id="toggleBtn" data-tip="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sb" onclick="toggleSb()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
       <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
@@ -548,7 +548,7 @@ body{
   </main>
 </div>
 
-<button id="toTop" title="Back to top" aria-label="Back to top" onclick="scrollTopMain()">
+<button id="toTop" data-tip="Back to top" aria-label="Back to top" onclick="scrollTopMain()">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
@@ -1707,7 +1707,7 @@ function buildTree() {
            + '<div class="tchildren" id="tch-' + s.id + '">' + cmds + '</div>'
            + '</div>';
 
-    rHtml += '<button class="rbtn" id="rbtn-' + s.id + '" style="--sec-color:' + s.color + '" title="' + s.title
+    rHtml += '<button class="rbtn" id="rbtn-' + s.id + '" style="--sec-color:' + s.color + '" data-tip="' + s.title
            + '" aria-label="' + s.title + '" onclick="jumpSection(\'' + s.id + '\')">'
            + '<span style="pointer-events:none">' + s.icon + '</span></button>';
   });
@@ -1762,7 +1762,7 @@ function buildMain() {
                 + '<div class="ex-prompt">$</div>'
                 + '<div class="ex-code">' + he(e.c)
                 + '<span class="ex-note">  # ' + he(e.n) + '</span></div>'
-                + '<button class="cpbtn" onclick="doCopy(this,' + JSON.stringify(e.c) + ')" title="Copy" aria-label="Copy ' + he(e.c).replace(/"/g, '&quot;') + ' to clipboard">' + COPY_IC + '</button>'
+                + '<button class="cpbtn" onclick="doCopy(this,' + JSON.stringify(e.c) + ')" data-tip="Copy" aria-label="Copy ' + he(e.c).replace(/"/g, '&quot;') + ' to clipboard">' + COPY_IC + '</button>'
                 + '</div>';
       });
 
@@ -1800,13 +1800,30 @@ function buildMain() {
 }
 
 // ============================================================
+//  TOOLTIP ENGINE INIT (Moved up for doCopy access)
+// ============================================================
+var tipEl = document.getElementById('tip');
+var tipTimer = null;
+
+// ============================================================
 //  COPY TO CLIPBOARD
 // ============================================================
 function doCopy(btn, text) {
   navigator.clipboard.writeText(text).then(function() {
     btn.innerHTML = CHECK_IC;
     btn.classList.add('done');
-    setTimeout(function() { btn.innerHTML = COPY_IC; btn.classList.remove('done'); }, 1800);
+    btn.setAttribute('data-tip', 'Copied!');
+    if (tipEl && tipEl.classList.contains('show')) {
+      tipEl.textContent = 'Copied!';
+    }
+    setTimeout(function() {
+      btn.innerHTML = COPY_IC;
+      btn.classList.remove('done');
+      btn.setAttribute('data-tip', 'Copy');
+      if (tipEl && tipEl.classList.contains('show') && tipEl.textContent === 'Copied!') {
+        tipEl.textContent = 'Copy';
+      }
+    }, 1800);
   });
 }
 
@@ -2025,9 +2042,6 @@ function countUp(id, target, ms) {
 // ============================================================
 //  TOOLTIP ENGINE
 // ============================================================
-var tipEl = document.getElementById('tip');
-var tipTimer = null;
-
 document.addEventListener('mousemove', function(e) {
   if (tipEl.classList.contains('show')) {
     var left = Math.min(e.clientX + 14, window.innerWidth - tipEl.offsetWidth - 8);
