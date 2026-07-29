@@ -1875,7 +1875,9 @@ function setActiveCmd(id) {
 }
 
 function scrollTopMain() {
-  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+  var main = document.getElementById('main');
+  main.scrollTo({ top: 0, behavior: 'smooth' });
+  main.focus({ preventScroll: true });
 }
 
 // ============================================================
