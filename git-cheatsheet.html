@@ -1875,7 +1875,9 @@ function setActiveCmd(id) {
 }
 
 function scrollTopMain() {
-  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+  var main = document.getElementById('main');
+  main.scrollTo({ top: 0, behavior: 'smooth' });
+  main.focus({ preventScroll: true });
 }
 
 // ============================================================
@@ -1932,6 +1934,10 @@ document.addEventListener('keydown', function(e) {
     document.getElementById('srchInput').focus();
   }
   if (e.key === 'Escape') {
+    if (tipEl.classList.contains('show')) {
+      clearTimeout(tipTimer);
+      tipEl.classList.remove('show');
+    }
     var input = document.getElementById('srchInput');
     if (document.activeElement === input && input.value !== '') {
       input.value = '';
