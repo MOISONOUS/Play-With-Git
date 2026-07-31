@@ -10,3 +10,6 @@
 ## 2026-07-28 - Tooltip Accessibility on Icon-Only Buttons
 **Learning:** Native `title` attributes on interactive elements (like icon-only buttons) are inaccessible to keyboard-only users because they only appear on mouse hover. Furthermore, native tooltips cannot provide dynamic interaction feedback (e.g., updating "Copy" to "Copied!" instantly upon activation) in a predictable or controlled way.
 **Action:** Replace native `title` tooltips with a custom `data-tip` tooltip engine across interactive elements, ensuring the engine supports both mouse hover and keyboard `focusin` events. Update tooltip text dynamically via JavaScript to provide immediate micro-interaction feedback.
+## 2026-07-31 - Focus Management on Scroll Actions
+**Learning:** Conditionally visible UI elements (like a "Back to Top" button that disappears when at the top of the page) cause keyboard users to lose focus when the element they just activated hides itself. This throws their focus back to the `<body>`, forcing them to tab through the entire navigation again.
+**Action:** When a button triggers a scroll action that will cause the button itself to hide (or if it simply moves the user context significantly), programmatically move focus to the relevant target container (e.g., `#main`) using `.focus({ preventScroll: true })`.
