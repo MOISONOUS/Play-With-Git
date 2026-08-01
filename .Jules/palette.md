@@ -13,3 +13,6 @@
 ## 2026-07-31 - Focus Management on Scroll Actions
 **Learning:** Conditionally visible UI elements (like a "Back to Top" button that disappears when at the top of the page) cause keyboard users to lose focus when the element they just activated hides itself. This throws their focus back to the `<body>`, forcing them to tab through the entire navigation again.
 **Action:** When a button triggers a scroll action that will cause the button itself to hide (or if it simply moves the user context significantly), programmatically move focus to the relevant target container (e.g., `#main`) using `.focus({ preventScroll: true })`.
+## 2026-08-01 - Dismissable Tooltips for WCAG 1.4.13
+**Learning:** WCAG 1.4.13 (Content on Hover or Focus) requires that any custom tooltip that appears on hover or focus must be dismissable by the user without moving their mouse pointer or changing keyboard focus.
+**Action:** Always implement a global `Escape` keydown listener to clear any custom tooltips visible on the screen.
