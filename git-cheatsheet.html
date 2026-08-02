@@ -494,7 +494,7 @@ body{
   <div class="orb orb-3"></div>
 </div>
 
-<div id="tip"></div>
+<div id="tip" aria-hidden="true"></div>
 
 <header class="topbar">
   <div id="progress"></div>
@@ -1769,7 +1769,7 @@ function buildMain() {
       cards += '<div class="card" tabindex="-1" id="card-' + cmd.id + '" style="--sec-color:' + s.color + ';--d:' + ((ci % 4) * 0.08) + 's" data-keys="' + he(cmd.name) + ' ' + he(cmd.desc) + ' ' + he(cmd.tag) + '">'
              + '<div class="card-hdr">'
              + '<span class="card-prompt">$</span>'
-             + '<span class="card-name">' + he(cmd.name) + '</span>'
+             + '<h3 class="card-name">' + he(cmd.name) + '</h3>'
              + '<span class="card-tag ' + cmd.tc + '">' + cmd.tag + '</span>'
              + '</div>'
              + '<div class="card-body">'
@@ -1783,7 +1783,7 @@ function buildMain() {
           + '<div class="sec-hdr">'
           + '<div class="sec-icon" style="color:' + s.color + '">' + s.icon + '</div>'
           + '<div style="flex:1">'
-          + '<div class="sec-title" style="color:' + s.color + '">' + s.title + '</div>'
+          + '<h2 class="sec-title" style="color:' + s.color + '">' + s.title + '</h2>'
           + '<div class="sec-sub">' + s.cmds.length + ' command' + (s.cmds.length > 1 ? 's' : '') + '</div>'
           + '</div>'
           + '<span class="sec-count">#' + s.id + '</span>'
