@@ -13,3 +13,6 @@
 ## 2026-07-31 - Focus Management on Scroll Actions
 **Learning:** Conditionally visible UI elements (like a "Back to Top" button that disappears when at the top of the page) cause keyboard users to lose focus when the element they just activated hides itself. This throws their focus back to the `<body>`, forcing them to tab through the entire navigation again.
 **Action:** When a button triggers a scroll action that will cause the button itself to hide (or if it simply moves the user context significantly), programmatically move focus to the relevant target container (e.g., `#main`) using `.focus({ preventScroll: true })`.
+## 2024-08-04 - Screen Reader Compatibility with Custom Scroll Spy and Dynamic UI
+**Learning:** When building custom scroll spy navigation and dynamic interaction feedback (like copy buttons), screen readers need explicit ARIA cues since they ignore visual classes like `.on` or `.active`. Specifically, dynamic text updates outside of focused elements require an `aria-live` region, and navigation states require `aria-current="true"`.
+**Action:** Always pair visual state classes (e.g., `.active`) with semantic ARIA attributes (e.g., `aria-current="true"`). For dynamic, asynchronous UI feedback, use a visually hidden `aria-live="polite"` announcer region to ensure screen readers narrate the change without requiring focus.
