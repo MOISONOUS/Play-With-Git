@@ -483,9 +483,11 @@ body{
   .card,.sec-hdr{opacity:1 !important;translate:0 0 !important;transform:none !important}
   .dw svg circle,.dw svg rect,.dw svg text,.dw svg line,.dw svg path{opacity:1 !important;transform:none !important;stroke-dashoffset:0 !important}
 }
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
 </style>
 </head>
 <body>
+<div id="sr-announcer" class="sr-only" aria-live="polite"></div>
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <div class="bg-fx">
@@ -1813,6 +1815,10 @@ function doCopy(btn, text) {
     btn.innerHTML = CHECK_IC;
     btn.classList.add('done');
     btn.setAttribute('data-tip', 'Copied!');
+    var announcer = document.getElementById('sr-announcer');
+    if (announcer) {
+      announcer.textContent = 'Copied to clipboard';
+    }
     if (tipEl && tipEl.classList.contains('show')) {
       tipEl.textContent = 'Copied!';
     }
@@ -1860,18 +1866,36 @@ function jumpSection(id) {
 }
 
 function setActiveSection(id) {
-  document.querySelectorAll('.tsec-hdr').forEach(function(e) { e.classList.remove('active'); });
+  document.querySelectorAll('.tsec-hdr').forEach(function(e) {
+    e.classList.remove('active');
+    e.removeAttribute('aria-current');
+  });
   var hdr = document.getElementById('thdr-' + id);
-  if (hdr) hdr.classList.add('active');
-  document.querySelectorAll('.rbtn').forEach(function(e) { e.classList.remove('on'); });
+  if (hdr) {
+    hdr.classList.add('active');
+    hdr.setAttribute('aria-current', 'true');
+  }
+  document.querySelectorAll('.rbtn').forEach(function(e) {
+    e.classList.remove('on');
+    e.removeAttribute('aria-current');
+  });
   var rb = document.getElementById('rbtn-' + id);
-  if (rb) rb.classList.add('on');
+  if (rb) {
+    rb.classList.add('on');
+    rb.setAttribute('aria-current', 'true');
+  }
 }
 
 function setActiveCmd(id) {
-  document.querySelectorAll('.tcmd').forEach(function(e) { e.classList.remove('on'); });
+  document.querySelectorAll('.tcmd').forEach(function(e) {
+    e.classList.remove('on');
+    e.removeAttribute('aria-current');
+  });
   var c = document.getElementById('tcmd-' + id);
-  if (c) c.classList.add('on');
+  if (c) {
+    c.classList.add('on');
+    c.setAttribute('aria-current', 'true');
+  }
 }
 
 function scrollTopMain() {
@@ -1909,6 +1933,18 @@ document.getElementById('srchInput').addEventListener('input', function() {
   });
 
   document.getElementById('noRes').style.display = any ? 'none' : 'block';
+
+  setTimeout(function() {
+    var announcer = document.getElementById('sr-announcer');
+    if (announcer) {
+      if (q === '') {
+        announcer.textContent = 'Search cleared. Showing all commands.';
+      } else {
+        var count = document.querySelectorAll('.card:not(.hidden)').length;
+        announcer.textContent = count === 0 ? 'No commands found.' : count + ' command' + (count === 1 ? '' : 's') + ' found.';
+      }
+    }
+  }, 100);
 
   if (q) {
     SECS.forEach(function(s) {
