@@ -13,3 +13,7 @@
 ## 2026-07-31 - Focus Management on Scroll Actions
 **Learning:** Conditionally visible UI elements (like a "Back to Top" button that disappears when at the top of the page) cause keyboard users to lose focus when the element they just activated hides itself. This throws their focus back to the `<body>`, forcing them to tab through the entire navigation again.
 **Action:** When a button triggers a scroll action that will cause the button itself to hide (or if it simply moves the user context significantly), programmatically move focus to the relevant target container (e.g., `#main`) using `.focus({ preventScroll: true })`.
+
+## 2026-08-07 - Dynamic Scroll Spy & Disclosure Widget Accessibility
+**Learning:** For single-page applications with dynamic scroll spy navigation (like `git-cheatsheet.html`), purely visual state changes (like adding an `.active` CSS class) are invisible to screen readers. Furthermore, disclosure widgets (collapsible sections) require explicit linking to their content panels to indicate what they control.
+**Action:** Always ensure that when visually marking an item as active in a navigation/scroll spy context, you dynamically set `aria-current="true"` on the active element and explicitly remove it (or set to false) from siblings. For disclosure widgets, apply `aria-controls="[id-of-panel]"` to the trigger element to establish the programmatic relationship.
