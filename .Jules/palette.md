@@ -13,3 +13,6 @@
 ## 2026-07-31 - Focus Management on Scroll Actions
 **Learning:** Conditionally visible UI elements (like a "Back to Top" button that disappears when at the top of the page) cause keyboard users to lose focus when the element they just activated hides itself. This throws their focus back to the `<body>`, forcing them to tab through the entire navigation again.
 **Action:** When a button triggers a scroll action that will cause the button itself to hide (or if it simply moves the user context significantly), programmatically move focus to the relevant target container (e.g., `#main`) using `.focus({ preventScroll: true })`.
+## 2026-08-11 - Scroll Spy Navigation and ARIA Attributes
+**Learning:** For custom scroll spy navigation and dynamic UI feedback, explicitly managing ARIA attributes (e.g., `aria-current="true"` for active states) is required to ensure screen reader compatibility, as visual CSS state changes (like `.on` or `.active`) are ignored by assistive technology.
+**Action:** When toggling visual active classes via JavaScript, synchronously apply `element.setAttribute('aria-current', 'true')` and remove it from inactive siblings using `element.removeAttribute('aria-current')`. Ensure disclosure widgets use `aria-controls` to link the trigger to its panel.
