@@ -1698,7 +1698,7 @@ function buildTree() {
             + c.name + '</div>';
     });
     tHtml += '<div class="tree-sec" id="tsec-' + s.id + '">'
-           + '<div class="tsec-hdr" id="thdr-' + s.id + '" style="--sec-color:' + s.color + '" role="button" tabindex="0" aria-expanded="true" onclick="toggleSec(\'' + s.id + '\')" onkeydown="if(event.key === \'Enter\' || event.key === \' \') { event.preventDefault(); toggleSec(\'' + s.id + '\'); }">'
+           + '<div class="tsec-hdr" id="thdr-' + s.id + '" style="--sec-color:' + s.color + '" role="button" tabindex="0" aria-expanded="true" aria-controls="tch-' + s.id + '" onclick="toggleSec(\'' + s.id + '\')" onkeydown="if(event.key === \'Enter\' || event.key === \' \') { event.preventDefault(); toggleSec(\'' + s.id + '\'); }">'
            + '<span class="tarrow open" id="tarr-' + s.id + '">&#9654;</span>'
            + '<span class="ticon">' + s.icon + '</span>'
            + '<span class="tlabel">' + s.title + '</span>'
@@ -1860,18 +1860,36 @@ function jumpSection(id) {
 }
 
 function setActiveSection(id) {
-  document.querySelectorAll('.tsec-hdr').forEach(function(e) { e.classList.remove('active'); });
+  document.querySelectorAll('.tsec-hdr').forEach(function(e) {
+    e.classList.remove('active');
+    e.removeAttribute('aria-current');
+  });
   var hdr = document.getElementById('thdr-' + id);
-  if (hdr) hdr.classList.add('active');
-  document.querySelectorAll('.rbtn').forEach(function(e) { e.classList.remove('on'); });
+  if (hdr) {
+    hdr.classList.add('active');
+    hdr.setAttribute('aria-current', 'true');
+  }
+  document.querySelectorAll('.rbtn').forEach(function(e) {
+    e.classList.remove('on');
+    e.removeAttribute('aria-current');
+  });
   var rb = document.getElementById('rbtn-' + id);
-  if (rb) rb.classList.add('on');
+  if (rb) {
+    rb.classList.add('on');
+    rb.setAttribute('aria-current', 'true');
+  }
 }
 
 function setActiveCmd(id) {
-  document.querySelectorAll('.tcmd').forEach(function(e) { e.classList.remove('on'); });
+  document.querySelectorAll('.tcmd').forEach(function(e) {
+    e.classList.remove('on');
+    e.removeAttribute('aria-current');
+  });
   var c = document.getElementById('tcmd-' + id);
-  if (c) c.classList.add('on');
+  if (c) {
+    c.classList.add('on');
+    c.setAttribute('aria-current', 'true');
+  }
 }
 
 function scrollTopMain() {
